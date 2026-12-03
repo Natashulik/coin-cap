@@ -125,7 +125,8 @@ body {
 
 .popular_cryptos {
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-start;
+  gap: 20px;
 }
 
 .popular_cryptos_item {
@@ -456,7 +457,7 @@ body {
   }
 
   .popular_cryptos_item {
-    margin-bottom: 10px;
+    margin-bottom: 0;
   }
 
   .wallet_block {

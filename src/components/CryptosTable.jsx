@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { Table, ConfigProvider } from "antd";
 import { useSelector, useDispatch } from "react-redux";
 import Icon from "react-crypto-icons";
@@ -10,18 +10,24 @@ import { formatedPrice, formatedPercent, formatedMillion } from "../helpers/form
 import { saveSelectedCrypto } from "../helpers/localStorage";
 
 const CryptosTable = () => {
-  const { cryptos, filtredCryptos, isFiltered } = useSelector(state => state.table);
+  const { cryptos = [], filtredCryptos, isFiltered } = useSelector(state => state.table);
   const dispatch = useDispatch();
   const navigate = useNavigate();
-
-  const fetchData = async () => {
-    const res = await fetchAllCryptos();
-    dispatch(setCryptos(res.data));
-  }
+  const [loadError, setLoadError] = useState('');
 
   useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const res = await fetchAllCryptos();
+        dispatch(setCryptos(res.data));
+        setLoadError('');
+      } catch (error) {
+        setLoadError(error.message);
+      }
+    };
+
     fetchData();
-  }, [])
+  }, [dispatch])
 
   const handleRowClick = (row) => {
     dispatch(setSelectedCrypto(row))
@@ -124,6 +130,7 @@ const CryptosTable = () => {
         },
       }}
     >
+      {loadError && <p role="alert">Не удалось загрузить список: {loadError}</p>}
       <Table dataSource={isFiltered && filtredCryptos.length > 0 ? filtredCryptos :
         isFiltered && filtredCryptos.length === 0 ? [] : cryptos}
         columns={columns}

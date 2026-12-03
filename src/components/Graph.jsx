@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import {
   LineChart,
@@ -22,20 +22,36 @@ const Graph = () => {
     state => state.crypto
   );
   const dispatch = useDispatch();
-
-  const fetchData = async interval => {
-    const res = await fetchHistory(id, interval);
-    if (res.data !== historyData) {
-      dispatch(setHistoryData(res.data));
-    }
-  };
+  const [loadError, setLoadError] = useState('');
 
   useEffect(() => {
-    fetchData(interval);
-  }, [id]);
+    if (!id) {
+      setLoadError("Сначала выберите криптовалюту.");
+      return;
+    }
+
+    let active = true;
+    const fetchData = async () => {
+      try {
+        const res = await fetchHistory(id, interval);
+        if (active) {
+          dispatch(setHistoryData(res.data));
+          setLoadError('');
+        }
+      } catch (error) {
+        if (active) {
+          setLoadError(error.message);
+        }
+      }
+    };
+
+    fetchData();
+    return () => {
+      active = false;
+    };
+  }, [dispatch, id, interval]);
 
   const handleClickInterval = (interval, selectedButton) => {
-    fetchData(interval);
     dispatch(setInterval(interval));
     dispatch(setSelectedButton(selectedButton));
   };
@@ -94,6 +110,7 @@ const Graph = () => {
 
   return (
     <div className="graph_block">
+      {loadError && <p role="alert">Не удалось загрузить график: {loadError}</p>}
       <div className="switch_interval">
         <div
           className={

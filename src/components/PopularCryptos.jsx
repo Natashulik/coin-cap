@@ -1,5 +1,5 @@
 import { useSelector, useDispatch } from "react-redux";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router";
 import { setSelectedCrypto, setCryptos } from "../redux/tableSlice";
 import { fetchAllCryptos } from "../helpers/fetch";
@@ -7,16 +7,14 @@ import { formatedPrice } from "../helpers/formatedData";
 import { saveSelectedCrypto } from "../helpers/localStorage";
 
 const PopularCryptos = () => {
-  const cryptos = useSelector(state => state.table.cryptos);
+  const cryptos = useSelector(state => state.table.cryptos) || [];
+  const [loadError, setLoadError] = useState('');
 
   const bitcoin = cryptos.find(item => item.name === 'Bitcoin');
   const bitcoinPrice = bitcoin ? formatedPrice(bitcoin.priceUsd) : '';
 
   const ethereum = cryptos.find(item => item.name === 'Ethereum');
-  const ethereumPrice = bitcoin ? formatedPrice(ethereum.priceUsd) : '';
-
-  const tether = cryptos.find(item => item.name === 'Tether');
-  const tetherPrice = bitcoin ? formatedPrice(tether.priceUsd) : '';
+  const ethereumPrice = ethereum ? formatedPrice(ethereum.priceUsd) : '';
 
   const dispatch = useDispatch();
   const navigate = useNavigate();
@@ -27,29 +25,31 @@ const PopularCryptos = () => {
     saveSelectedCrypto(crypto);
   }
 
-  const fetchData = async () => {
-    const res = await fetchAllCryptos();
-    dispatch(setCryptos(res.data));
-  }
-
   useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const res = await fetchAllCryptos();
+        dispatch(setCryptos(res.data));
+        setLoadError('');
+      } catch (error) {
+        setLoadError(error.message);
+      }
+    };
+
     fetchData();
-  }, [])
+  }, [dispatch])
 
   return <div className='popular_block'>
     <p className="popular_title"> Popular cryptocurrencies:</p>
+    {loadError && <p role="alert">Не удалось загрузить криптовалюты: {loadError}</p>}
     <div className="popular_cryptos">
-      <div className="popular_cryptos_item" onClick={() => handlePopularCrypto(bitcoin)}>
+      <div className="popular_cryptos_item" onClick={() => bitcoin && handlePopularCrypto(bitcoin)}>
         <p className="popular_name"> Bitcoin</p>
         <p>{bitcoinPrice}$</p>
       </div>
-      <div className="popular_cryptos_item" onClick={() => handlePopularCrypto(ethereum)}>
+      <div className="popular_cryptos_item" onClick={() => ethereum && handlePopularCrypto(ethereum)}>
         <p className="popular_name">Ethereum</p>
         <p>{ethereumPrice}$</p>
-      </div>
-      <div className="popular_cryptos_item" onClick={() => handlePopularCrypto(tether)}>
-        <p className="popular_name">Tether</p>
-        <p>{tetherPrice}$</p>
       </div>
     </div>
   </div>
