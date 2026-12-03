@@ -1,7 +1,7 @@
 {
   "files": {
     "main.css": "/coin-cap/static/css/main.91fd602a.css",
-    "main.js": "/coin-cap/static/js/main.e767944b.js",
+    "main.js": "/coin-cap/static/js/main.02b47507.js",
     "static/js/61078.243b71c5.chunk.js": "/coin-cap/static/js/61078.243b71c5.chunk.js",
     "static/js/83536.7d04709b.chunk.js": "/coin-cap/static/js/83536.7d04709b.chunk.js",
     "static/js/9589.56c07dae.chunk.js": "/coin-cap/static/js/9589.56c07dae.chunk.js",
@@ -601,7 +601,7 @@
     "static/media/wallet_icon.svg": "/coin-cap/static/media/wallet_icon.e619f4ce47b2cfcc01d8f5781c086d61.svg",
     "index.html": "/coin-cap/index.html",
     "main.91fd602a.css.map": "/coin-cap/static/css/main.91fd602a.css.map",
-    "main.e767944b.js.map": "/coin-cap/static/js/main.e767944b.js.map",
+    "main.02b47507.js.map": "/coin-cap/static/js/main.02b47507.js.map",
     "61078.243b71c5.chunk.js.map": "/coin-cap/static/js/61078.243b71c5.chunk.js.map",
     "83536.7d04709b.chunk.js.map": "/coin-cap/static/js/83536.7d04709b.chunk.js.map",
     "9589.56c07dae.chunk.js.map": "/coin-cap/static/js/9589.56c07dae.chunk.js.map",
@@ -1199,6 +1199,6 @@
   },
   "entrypoints": [
     "static/css/main.91fd602a.css",
-    "static/js/main.e767944b.js"
+    "static/js/main.02b47507.js"
   ]
 }
